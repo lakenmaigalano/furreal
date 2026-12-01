@@ -33,43 +33,85 @@
     <!-- Statistics -->
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
 
-        <div class="bg-white rounded-3xl p-6 shadow-sm">
+        <!-- Total Pets -->
+        <div class="bg-white rounded-3xl p-6 shadow-sm border border-[#E5EFE7]">
             <p class="text-sm text-gray-500">Total Pets</p>
-            <h2 class="text-4xl font-extrabold mt-3">{{ $totalPets }}</h2>
+            <h2 class="text-4xl font-extrabold text-[#355B43] mt-3">
+                {{ $totalPets }}
+            </h2>
             <p class="text-sm text-[#88A994] mt-2">Registered pets</p>
         </div>
 
-        <div class="bg-white rounded-3xl p-6 shadow-sm">
+        <!-- Available Pets -->
+        <div class="bg-white rounded-3xl p-6 shadow-sm border border-[#E5EFE7]">
             <p class="text-sm text-gray-500">Available Pets</p>
-            <h2 class="text-4xl font-extrabold mt-3">{{ $availablePets }}</h2>
+            <h2 class="text-4xl font-extrabold text-[#477257] mt-3">
+                {{ $availablePets }}
+            </h2>
             <p class="text-sm text-[#88A994] mt-2">Looking for a home</p>
         </div>
 
-        <div class="bg-white rounded-3xl p-6 shadow-sm">
+        <!-- Total Shelters -->
+        <div class="bg-white rounded-3xl p-6 shadow-sm border border-[#E5EFE7]">
             <p class="text-sm text-gray-500">Total Shelters</p>
-            <h2 class="text-4xl font-extrabold mt-3">{{ $totalShelters }}</h2>
+            <h2 class="text-4xl font-extrabold text-[#594477] mt-3">
+                {{ $totalShelters }}
+            </h2>
             <p class="text-sm text-[#88A994] mt-2">Registered shelters</p>
         </div>
 
-        <div class="bg-white rounded-3xl p-6 shadow-sm">
+        <!-- Registered Adopters -->
+        <div class="bg-white rounded-3xl p-6 shadow-sm border border-[#E5EFE7]">
             <p class="text-sm text-gray-500">Registered Adopters</p>
-            <h2 class="text-4xl font-extrabold mt-3">{{ $totalAdopters }}</h2>
+            <h2 class="text-4xl font-extrabold text-[#65518B] mt-3">
+                {{ $totalAdopters }}
+            </h2>
             <p class="text-sm text-[#88A994] mt-2">Adopter profiles</p>
         </div>
 
     </div>
+    <br>
+
 
     <!-- Recent Pets -->
-    <div class="bg-white rounded-3xl p-8 mt-10 shadow-sm">
+    
+<div class="flex flex-col lg:flex-row lg:justify-between lg:items-center gap-5 mb-8">
 
-        <div class="flex justify-between items-center mb-6">
-            <h2 class="text-xl font-bold">Recent Pet Listings</h2>
+    <div>
+        <h2 class="text-xl font-bold text-[#355B43]">
+            Recent Pet Listings
+        </h2>
+        <p class="text-sm text-gray-500 mt-1">
+            View and manage your registered pets.
+        </p>
+    </div>
 
-            <a href="{{ route('admin.pets.create') }}"
-               class="bg-[#C9B8E8] hover:bg-[#B7A4DC] text-[#42345D] px-5 py-2 rounded-full text-sm font-semibold">
-                + Add Pet
-            </a>
-        </div>
+    <div class="flex flex-wrap items-center gap-3">
+
+        <a href="{{ route('admin.pets.create') }}"
+            class="bg-[#477257] hover:bg-[#355B43] text-white px-5 py-3 rounded-full text-sm font-semibold transition">
+            + Add Pet
+        </a>
+
+        <a href="{{ route('admin.pets.index') }}"
+            class="bg-[#C9B8E8] hover:bg-[#B7A4DC] text-[#42345D] px-5 py-3 rounded-full text-sm font-semibold transition">
+            Manage All Pets
+        </a>
+
+        <a href="{{ route('admin.adoptions.index') }}"
+            class="bg-[#C9B8E8] hover:bg-[#B7A4DC] text-[#42345D] px-5 py-3 rounded-full text-sm font-semibold transition">
+            Manage Applications
+        </a>
+
+        <a href="{{ route('admin.shelters.index') }}"
+            class="bg-[#DDF1E5] hover:bg-[#C9E6D5] text-[#365B48] px-5 py-3 rounded-full text-sm font-semibold transition">
+            Manage Shelters
+        </a>
+
+    </div>
+
+</div>
+
 
         <div class="overflow-x-auto">
             <table class="w-full text-left">
@@ -111,41 +153,80 @@
 
     </div>
 
-    <!-- Recent Applications -->
-    <div class="bg-white rounded-3xl p-8 mt-8 shadow-sm">
 
-        <h2 class="text-xl font-bold mb-6">
-            Recent Adoption Applications
-        </h2>
+        <!-- Recent Applications -->
+        <div class="bg-white rounded-3xl p-8 mt-8 shadow-sm border border-[#E5EFE7]">
 
-        @forelse ($recentApplications as $adopter)
+            <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3 mb-6">
+                <div>
+                    <h2 class="text-xl font-bold text-[#355B43]">
+                        Recent Adoption Applications
+                    </h2>
+                    <p class="text-sm text-gray-500 mt-1">
+                        Keep track of people applying to adopt your pets.
+                    </p>
+                </div>
 
-            @forelse ($adopter->pets as $pet)
+                <a href="{{ route('admin.adoptions.index') }}"
+                    class="text-sm font-semibold text-[#65518B] hover:underline">
+                    View All Applications →
+                </a>
+            </div>
 
-                <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3 border-b last:border-0 py-4">
+            <div class="divide-y divide-gray-100">
 
-                    <div>
-                        <p class="font-semibold">{{ $adopter->user->name }}</p>
-                        <p class="text-sm text-gray-500">
-                            Applied for {{ $pet->name }}
+                @forelse ($recentApplications as $adopter)
+
+                    @foreach ($adopter->pets as $pet)
+
+                        <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4 py-5">
+
+                            <div>
+                                <p class="font-bold text-[#355B43]">
+                                    {{ $adopter->user->name }}
+                                </p>
+
+                                <p class="text-sm text-gray-500 mt-1">
+                                    Applied for <span class="font-semibold text-[#477257]">{{ $pet->name }}</span>
+                                </p>
+
+                                <p class="text-xs text-gray-400 mt-1">
+                                    {{ $adopter->user->email }}
+                                </p>
+                            </div>
+
+                            <div>
+                                <span class="inline-flex items-center px-4 py-2 rounded-full text-xs font-bold
+                                    {{ $pet->pivot->status == 'Approved'
+                                        ? 'bg-[#DDF1E5] text-[#365B48]'
+                                        : ($pet->pivot->status == 'Rejected'
+                                            ? 'bg-[#F8DEDE] text-[#984747]'
+                                            : 'bg-[#F5EED5] text-[#94752D]') }}">
+                                    {{ $pet->pivot->status }}
+                                </span>
+                            </div>
+
+                        </div>
+
+                    @endforeach
+
+                @empty
+
+                    <div class="py-10 text-center">
+                        <p class="text-gray-500">
+                            No adoption applications yet.
+                        </p>
+                        <p class="text-sm text-gray-400 mt-1">
+                            New applications will appear here.
                         </p>
                     </div>
 
-                    <span class="bg-[#F0EAF9] text-[#65518B] px-4 py-2 rounded-full text-xs font-semibold">
-                        {{ $pet->pivot->status }}
-                    </span>
+                @endforelse
 
-                </div>
+            </div>
 
-            @empty
-                <p class="text-gray-500">No applications yet.</p>
-            @endforelse
+        </div>
 
-        @empty
-            <p class="text-gray-500">No applications yet.</p>
-        @endforelse
-
-    </div>
 
 </section>
 

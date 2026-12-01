@@ -3,10 +3,14 @@
 namespace App\Http\Controllers;
 
 use App\Models\Pet;
+use App\Models\Shelter;
 use Illuminate\Http\Request;
+use App\Http\Requests\StorePetRequest;
+use App\Http\Requests\UpdatePetRequest;
 
 class PetController extends Controller
 {
+    // Public pet listing
     public function index(Request $request)
     {
         $query = Pet::with('shelter')
@@ -25,6 +29,7 @@ class PetController extends Controller
         return view('pets.index', compact('pets'));
     }
 
+    // Public pet details
     public function show(Pet $pet)
     {
         $pet->load(['shelter', 'medicalRecords']);
@@ -32,28 +37,72 @@ class PetController extends Controller
         return view('pets.show', compact('pet'));
     }
 
+    // Admin pet listing
+    public function adminIndex(Request $request)
+    {
+        $query = Pet::with('shelter');
+
+        if ($request->filled('search')) {
+            $query->where('name', 'like', '%' . $request->search . '%');
+        }
+
+        if ($request->filled('species')) {
+            $query->where('species', $request->species);
+        }
+
+        if ($request->filled('status')) {
+            $query->where('status', $request->status);
+        }
+
+        $pets = $query->latest()->paginate(10)->withQueryString();
+
+        return view('admin.pets.index', compact('pets'));
+    }
+
+    // Show create form
     public function create()
     {
-        //
+        $shelters = Shelter::orderBy('name')->get();
+
+        return view('admin.pets.create', compact('shelters'));
     }
 
-    public function store(Request $request)
+    // Save new pet
+    public function store(StorePetRequest $request)
     {
-        //
+        $data = $request->validated();
+
+        $data['user_id'] = $request->user()->id;
+
+        Pet::create($data);
+
+        return redirect()->route('admin.pets.index')
+            ->with('success', 'Pet added successfully!');
     }
 
+    // Show edit form
     public function edit(Pet $pet)
     {
-        //
+        $shelters = Shelter::orderBy('name')->get();
+
+        return view('admin.pets.edit', compact('pet', 'shelters'));
     }
 
-    public function update(Request $request, Pet $pet)
+    // Update pet
+    public function update(UpdatePetRequest $request, Pet $pet)
     {
-        //
+        $pet->update($request->validated());
+
+        return redirect()->route('admin.pets.index')
+            ->with('success', 'Pet updated successfully!');
     }
 
+    // Delete pet
     public function destroy(Pet $pet)
     {
-        //
+        $pet->delete();
+
+        return redirect()->route('admin.pets.index')
+            ->with('success', 'Pet deleted successfully!');
     }
 }

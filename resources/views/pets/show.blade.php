@@ -84,17 +84,13 @@
             @if ($pet->status == 'Available')
 
                 @auth
-                    <form action="{{ route('adoptions.store', $pet) }}" method="POST">
-                        @csrf
-
-                        <button type="submit"
-                            class="w-full mt-8 bg-[#C9B8E8] hover:bg-[#B7A4DC] text-[#42345D] py-4 rounded-full font-bold">
-                            Apply for Adoption
-                        </button>
-                    </form>
+                    <a href="{{ route('adoptions.create', $pet) }}"
+                    class="block text-center w-full mt-8 bg-[#C9B8E8] hover:bg-[#B7A4DC] text-[#42345D] py-4 rounded-full font-bold">
+                        Apply for Adoption
+                    </a>
                 @else
                     <a href="{{ route('login') }}"
-                       class="block text-center mt-8 bg-[#C9B8E8] hover:bg-[#B7A4DC] text-[#42345D] py-4 rounded-full font-bold">
+                    class="block text-center mt-8 bg-[#C9B8E8] hover:bg-[#B7A4DC] text-[#42345D] py-4 rounded-full font-bold">
                         Log in to Adopt
                     </a>
                 @endauth
@@ -106,8 +102,6 @@
                 </p>
 
             @endif
-
-        </div>
 
     </div>
 

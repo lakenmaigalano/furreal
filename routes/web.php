@@ -29,15 +29,39 @@ Route::middleware('auth')->group(function () {
     Route::post('/pets/{pet}/adopt', [AdoptionController::class, 'store'])
         ->name('adoptions.store');
 });
+// Authenticated pages
+Route::middleware('auth')->group(function () {
+
+    Route::post('/logout', [AuthController::class, 'logout'])
+        ->name('logout');
+
+    // Adoption application
+    Route::get('/pets/{pet}/adopt', [AdoptionController::class, 'create'])
+        ->name('adoptions.create');
+
+    Route::post('/pets/{pet}/adopt', [AdoptionController::class, 'store'])
+        ->name('adoptions.store');
+
+});
 
 // Admin pages
 Route::middleware(['auth', 'admin'])->group(function () {
+    Route::get('/admin/dashboard', [AdminController::class, 'index'])
+    ->name('admin.dashboard');    
+
+    Route::get('/admin/pets', [PetController::class, 'adminIndex'])
+    ->name('admin.pets.index');
+
     Route::resource('admin/pets', PetController::class)
         ->except(['index', 'show'])
         ->names('admin.pets');
 
     Route::resource('admin/shelters', ShelterController::class)
         ->names('admin.shelters');
-    Route::get('/admin/dashboard', [AdminController::class, 'index'])
-    ->name('admin.dashboard');    
+    // Adoption Applications
+    Route::get('/admin/adoptions', [AdoptionController::class, 'adminIndex'])
+        ->name('admin.adoptions.index');
+
+    Route::patch('/admin/adoptions/{adopter}/{pet}', [AdoptionController::class, 'updateStatus'])
+        ->name('admin.adoptions.updateStatus');    
 });
