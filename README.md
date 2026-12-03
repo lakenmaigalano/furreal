@@ -1,58 +1,276 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+\# FurReal – Pet Adoption Management System
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
 
-## About Laravel
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+FurReal is a web-based Pet Adoption Management System developed using Laravel, PHP, SQLite, and Tailwind CSS. It helps users browse available pets and submit adoption applications while allowing administrators to manage pets, shelters, adopters, and adoption requests.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
 
-## Learning Laravel
+\## Technologies Used
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+\- \*\*Framework:\*\* Laravel
 
-## Agentic Development
+\- \*\*Backend:\*\* PHP
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+\- \*\*Database:\*\* SQLite
+
+\- \*\*Frontend:\*\* Blade Templates and Tailwind CSS
+
+\- \*\*Authentication:\*\* Laravel Authentication
+
+\- \*\*Development Environment:\*\* Laravel Herd
+
+
+
+\## Main Features
+
+
+
+\### Public Features
+
+\- Browse available pets.
+
+\- Search pets by name.
+
+\- Filter pets by species.
+
+\- View pet details and shelter information.
+
+\- Read pet care information.
+
+\- View information about FurReal.
+
+\- Register and log in to an account.
+
+
+
+\### Adopter Features
+
+\- Submit adoption applications.
+
+\- Provide contact information and address.
+
+\- View adoption application status through the system.
+
+
+
+\### Administrator Features
+
+\- Access a protected admin dashboard.
+
+\- View pet, shelter, and adopter statistics.
+
+\- Add, view, edit, and delete pet records.
+
+\- Manage shelter information.
+
+\- View shelter medical records.
+
+\- Review adoption applications.
+
+\- Approve or reject adoption applications.
+
+
+
+\## Database Relationships
+
+
+
+FurReal uses the following relationships:
+
+
+
+1\. \*\*Shelter – Pets:\*\* One-to-Many
+
+2\. \*\*Pets – Adopters:\*\* Many-to-Many through the `pet\_adopter` pivot table.
+
+3\. \*\*Shelter – Medical Records:\*\* Has-Many-Through through Pets.
+
+
+
+The adoption pivot table also stores the application status and application date.
+
+
+
+\## Installation and Setup
+
+
+
+\### Requirements
+
+\- PHP
+
+\- Composer
+
+\- Laravel Herd or another PHP development environment
+
+\- Node.js and npm
+
+
+
+\### 1. Clone the Repository
+
+
 
 ```bash
-composer require laravel/boost --dev
 
-php artisan boost:install
+git clone https://github.com/lakenmaigalano/furreal.git
+
+cd furreal
+
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
 
-## Contributing
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+\### 2. Install Dependencies
 
-## Code of Conduct
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
 
-## Security Vulnerabilities
+```bash
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+composer install
 
-## License
+npm install
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+```
+
+
+
+\### 3. Configure Environment
+
+
+
+```bash
+
+copy .env.example .env
+
+php artisan key:generate
+
+```
+
+
+
+Make sure the database configuration in `.env` uses SQLite.
+
+
+
+\### 4. Create the SQLite Database
+
+
+
+Create an empty file named `database.sqlite` inside the `database` folder if it does not already exist.
+
+
+
+\### 5. Run Migrations and Seeders
+
+
+
+```bash
+
+php artisan migrate:fresh --seed
+
+```
+
+
+
+This creates the database tables and inserts the sample data.
+
+
+
+\### 6. Run the Application
+
+
+
+```bash
+
+composer run dev
+
+```
+
+
+
+Open the local URL provided by Laravel.
+
+
+
+\## Sample Administrator Account
+
+
+
+The following account is provided for administrator testing:
+
+
+
+\- \*\*Email:\*\* admin@furreal.com
+
+\- \*\*Password:\*\* password123
+
+
+
+For demonstration purposes, change the default password before deploying the application.
+
+
+
+\## Project Structure
+
+
+
+```text
+
+furreal/
+
+├── app/
+
+│   ├── Http/
+
+│   │   ├── Controllers/
+
+│   │   ├── Middleware/
+
+│   │   └── Requests/
+
+│   ├── Models/
+
+│   └── Rules/
+
+├── database/
+
+│   ├── migrations/
+
+│   └── seeders/
+
+├── resources/
+
+│   └── views/
+
+│       ├── admin/
+
+│       ├── adoptions/
+
+│       ├── auth/
+
+│       ├── components/
+
+│       ├── pages/
+
+│       └── pets/
+
+├── routes/
+
+│   └── web.php
+
+└── README.md
+
+```
+
+
+
+\## Project Purpose
+
+
+
+FurReal aims to provide a simple and organized platform for pet adoption management. It connects people interested in adopting pets with shelters while providing administrators with tools to manage pet information and adoption applications.
+

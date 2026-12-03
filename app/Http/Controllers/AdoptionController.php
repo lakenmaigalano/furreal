@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Pet;
 use App\Models\Adopter;
 use Illuminate\Http\Request;
+use App\Rules\PhilippinePhoneNumber;
 
 class AdoptionController extends Controller
 {
@@ -26,7 +27,7 @@ class AdoptionController extends Controller
         }
 
         $validated = $request->validate([
-            'phone' => ['required', 'string', 'max:30'],
+            'phone' => ['required', 'string', new PhilippinePhoneNumber],
             'address' => ['required', 'string', 'max:255'],
         ]);
 
@@ -40,9 +41,11 @@ class AdoptionController extends Controller
                 ->with('error', 'You have already applied for this pet.');
         }
 
-        $adopter->pets()->attach($pet->id, [
+        $adopter->pets()->syncWithoutDetaching([
+        $pet->id => [
             'status' => 'Pending',
             'applied_on' => now(),
+        ],
         ]);
 
         return redirect()->route('pets.show', $pet)

@@ -12,7 +12,8 @@ Route::get('/', [HomeController::class, 'index'])->name('home');
 
 Route::get('/pets', [PetController::class, 'index'])->name('pets.index');
 Route::get('/pets/{pet}', [PetController::class, 'show'])->name('pets.show');
-
+Route::view('/pet-care', 'pages.pet-care')->name('pet-care');
+Route::view('/about-us', 'pages.about-us')->name('about-us');
 // Guest-only pages
 Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthController::class, 'showLogin'])->name('login');

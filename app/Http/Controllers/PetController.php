@@ -10,6 +10,15 @@ use App\Http\Requests\UpdatePetRequest;
 
 class PetController extends Controller
 {
+    private function authorizePetOwner(Pet $pet): void
+{
+    $user = request()->user();
+
+    abort_unless(
+        $user->is_admin || $pet->user_id === $user->id,
+        403
+    );
+}
     // Public pet listing
     public function index(Request $request)
     {
@@ -83,6 +92,8 @@ class PetController extends Controller
     // Show edit form
     public function edit(Pet $pet)
     {
+        $this->authorizePetOwner($pet);
+
         $shelters = Shelter::orderBy('name')->get();
 
         return view('admin.pets.edit', compact('pet', 'shelters'));
@@ -91,6 +102,8 @@ class PetController extends Controller
     // Update pet
     public function update(UpdatePetRequest $request, Pet $pet)
     {
+        $this->authorizePetOwner($pet);
+
         $pet->update($request->validated());
 
         return redirect()->route('admin.pets.index')
@@ -100,6 +113,8 @@ class PetController extends Controller
     // Delete pet
     public function destroy(Pet $pet)
     {
+        $this->authorizePetOwner($pet);
+        
         $pet->delete();
 
         return redirect()->route('admin.pets.index')
