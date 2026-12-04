@@ -23,7 +23,7 @@
                 Manage pet profiles, update information, and monitor listing statuses.
             </p>
 
-            <a href="{{ route('admin.pets.create') }}"
+            <a href="{{ route('pets.create') }}"
             class="inline-flex mt-5 justify-center items-center bg-[#C9B8E8] hover:bg-[#B7A4DC] text-[#42345D] px-7 py-3.5 rounded-full font-bold transition shadow-sm">
                 + Add New Pet
             </a>
@@ -236,13 +236,13 @@
 
                                 <div class="flex items-center gap-4">
 
-                                    <a href="{{ route('admin.pets.edit', $pet) }}"
+                                    <a href="{{ route('pets.edit', $pet) }}"
                                        class="text-[#477257] font-bold hover:text-[#254B3D] hover:underline">
                                         Edit
                                     </a>
 
 
-                                    <form action="{{ route('admin.pets.destroy', $pet) }}"
+                                    <form action="{{ route('pets.destroy', $pet) }}"
                                           method="POST"
                                           onsubmit="return confirm('Are you sure you want to delete {{ $pet->name }}?')">
 
@@ -298,6 +298,8 @@
         <div class="p-6 md:p-8 border-t border-[#EDF1ED]">
             {{ $pets->links() }}
         </div>
+
+        <p class="pb-6 text-center text-xs text-gray-400">Queries on this page: {{ $queryCount }}</p>
 
     </div>
 

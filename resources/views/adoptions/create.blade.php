@@ -41,7 +41,7 @@
                 <div class="h-64 bg-[#DFEDE1]">
 
                     <img
-                        src="https://images.unsplash.com/photo-1552053831-71594a27632d?auto=format&fit=crop&w=900&q=85"
+                        src="{{ $pet->photoUrl(900) }}"
                         alt="{{ $pet->name }}"
                         class="w-full h-full object-cover"
                     >
@@ -233,3 +233,4 @@
 </section>
 
 @endsection
+

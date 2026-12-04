@@ -191,6 +191,8 @@
         {{ $pets->links() }}
     </div>
 
+    <p class="mt-4 text-center text-xs text-gray-400">Queries on this page: {{ $queryCount }}</p>
+
 </section>
 
 @endsection

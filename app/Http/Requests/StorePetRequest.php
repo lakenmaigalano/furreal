@@ -3,6 +3,7 @@
 namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class StorePetRequest extends FormRequest
 {
@@ -16,12 +17,12 @@ class StorePetRequest extends FormRequest
         return [
             'shelter_id' => ['required', 'exists:shelters,id'],
             'name' => ['required', 'string', 'max:255'],
-            'species' => ['required', 'string', 'max:100'],
+            'species' => ['required', 'in:Dog,Cat'],
             'breed' => ['nullable', 'string', 'max:255'],
             'age' => ['nullable', 'integer', 'min:0', 'max:100'],
-            'gender' => ['required', 'string', 'max:50'],
+            'gender' => ['required', 'in:Male,Female,Unknown'],
             'description' => ['nullable', 'string'],
-            'status' => ['required', 'in:Available,Pending,Adopted'],
+            'status' => [Rule::requiredIf(fn () => $this->user()->is_admin), 'nullable', 'in:Available,Pending,Adopted'],
         ];
     }
 }

@@ -1,20 +1,19 @@
-
 <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
 
     <div>
-        <label class="block text-sm font-semibold text-[#355B43] mb-2">Pet Name</label>
-        <input type="text" name="name" value="{{ old('name', $pet->name ?? '') }}"
-            class="w-full rounded-xl border border-gray-200 p-3" required>
+        <label for="name" class="block text-sm font-semibold text-[#355B43] mb-2">Pet Name</label>
+        <input type="text" id="name" name="name" value="{{ old('name', $pet->name ?? '') }}"
+            class="w-full rounded-xl border border-gray-200 p-3 @error('name') border-red-400 @enderror" required>
         @error('name')
             <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
         @enderror
     </div>
 
     <div>
-        <label class="block text-sm font-semibold text-[#355B43] mb-2">Species</label>
-        <select name="species" class="w-full rounded-xl border border-gray-200 p-3" required>
+        <label for="species" class="block text-sm font-semibold text-[#355B43] mb-2">Species</label>
+        <select id="species" name="species" class="w-full rounded-xl border border-gray-200 p-3" required>
             <option value="">Select species</option>
-            @foreach (['Dog', 'Cat', 'Rabbit', 'Bird', 'Other'] as $species)
+            @foreach (['Dog', 'Cat'] as $species)
                 <option value="{{ $species }}" @selected(old('species', $pet->species ?? '') == $species)>
                     {{ $species }}
                 </option>
@@ -26,8 +25,8 @@
     </div>
 
     <div>
-        <label class="block text-sm font-semibold text-[#355B43] mb-2">Breed</label>
-        <input type="text" name="breed" value="{{ old('breed', $pet->breed ?? '') }}"
+        <label for="breed" class="block text-sm font-semibold text-[#355B43] mb-2">Breed</label>
+        <input type="text" id="breed" name="breed" value="{{ old('breed', $pet->breed ?? '') }}"
             class="w-full rounded-xl border border-gray-200 p-3">
         @error('breed')
             <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
@@ -35,8 +34,8 @@
     </div>
 
     <div>
-        <label class="block text-sm font-semibold text-[#355B43] mb-2">Age</label>
-        <input type="number" name="age" min="0" max="100"
+        <label for="age" class="block text-sm font-semibold text-[#355B43] mb-2">Age</label>
+        <input type="number" id="age" name="age" min="0" max="100"
             value="{{ old('age', $pet->age ?? '') }}"
             class="w-full rounded-xl border border-gray-200 p-3">
         @error('age')
@@ -45,8 +44,8 @@
     </div>
 
     <div>
-        <label class="block text-sm font-semibold text-[#355B43] mb-2">Gender</label>
-        <select name="gender" class="w-full rounded-xl border border-gray-200 p-3" required>
+        <label for="gender" class="block text-sm font-semibold text-[#355B43] mb-2">Gender</label>
+        <select id="gender" name="gender" class="w-full rounded-xl border border-gray-200 p-3" required>
             <option value="">Select gender</option>
             @foreach (['Male', 'Female', 'Unknown'] as $gender)
                 <option value="{{ $gender }}" @selected(old('gender', $pet->gender ?? '') == $gender)>
@@ -60,8 +59,8 @@
     </div>
 
     <div>
-        <label class="block text-sm font-semibold text-[#355B43] mb-2">Shelter</label>
-        <select name="shelter_id" class="w-full rounded-xl border border-gray-200 p-3" required>
+        <label for="shelter_id" class="block text-sm font-semibold text-[#355B43] mb-2">Shelter</label>
+        <select id="shelter_id" name="shelter_id" class="w-full rounded-xl border border-gray-200 p-3" required>
             <option value="">Select shelter</option>
             @foreach ($shelters as $shelter)
                 <option value="{{ $shelter->id }}"
@@ -75,24 +74,27 @@
         @enderror
     </div>
 
-    <div>
-        <label class="block text-sm font-semibold text-[#355B43] mb-2">Status</label>
-        <select name="status" class="w-full rounded-xl border border-gray-200 p-3" required>
-            @foreach (['Available', 'Pending', 'Adopted'] as $status)
-                <option value="{{ $status }}"
-                    @selected(old('status', $pet->status ?? 'Available') == $status)>
-                    {{ $status }}
-                </option>
-            @endforeach
-        </select>
-        @error('status')
-            <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
-        @enderror
-    </div>
+    {{-- Only admins choose the status --}}
+    @can('access-admin')
+        <div>
+            <label for="status" class="block text-sm font-semibold text-[#355B43] mb-2">Status</label>
+            <select id="status" name="status" class="w-full rounded-xl border border-gray-200 p-3" required>
+                @foreach (['Available', 'Pending', 'Adopted'] as $status)
+                    <option value="{{ $status }}"
+                        @selected(old('status', $pet->status ?? 'Available') == $status)>
+                        {{ $status }}
+                    </option>
+                @endforeach
+            </select>
+            @error('status')
+                <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
+            @enderror
+        </div>
+    @endcan
 
     <div class="md:col-span-2">
-        <label class="block text-sm font-semibold text-[#355B43] mb-2">Description</label>
-        <textarea name="description" rows="4"
+        <label for="description" class="block text-sm font-semibold text-[#355B43] mb-2">Description</label>
+        <textarea id="description" name="description" rows="4"
             class="w-full rounded-xl border border-gray-200 p-3">{{ old('description', $pet->description ?? '') }}</textarea>
         @error('description')
             <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
@@ -100,7 +102,6 @@
     </div>
 
 </div>
-
 
 <div class="flex flex-wrap gap-3 mt-6">
 
@@ -114,7 +115,7 @@
         Clear Form
     </button>
 
-    <a href="{{ route('admin.pets.index') }}"
+    <a href="{{ $cancelUrl ?? route('pets.index') }}"
         class="bg-gray-100 text-gray-700 px-6 py-3 rounded-xl font-semibold">
         Cancel
     </a>

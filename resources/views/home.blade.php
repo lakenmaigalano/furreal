@@ -1,4 +1,4 @@
-```php
+
 @extends('layouts.app')
 
 @section('title', 'FurReal - Find Your Forever Friend')
@@ -210,3 +210,4 @@
     </section>
 
 @endsection
+

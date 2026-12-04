@@ -4,7 +4,6 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Shelter;
-use Illuminate\Validation\Rule;
 use App\Http\Requests\StoreShelterRequest;
 use App\Http\Requests\UpdateShelterRequest;
 
@@ -20,37 +19,22 @@ class ShelterController extends Controller
     public function create(){
         return view('admin.shelters.create');
     }
+    
     public function store(StoreShelterRequest $request)
     {
-        $validated = $request->validate([
-        'name' => ['required', 'string', 'max:255', 'unique:shelters,name'],
-        'address' => ['required', 'string', 'max:255'],
-        'contact_number' => ['required', 'string', 'max:30'],
-    ]);
+        Shelter::create($request->validated());
 
-    Shelter::create($request->validated());
-
-    return redirect()->route('admin.shelters.index')
-        ->with('success', 'Shelter added successfully!');
+        return redirect()->route('admin.shelters.index')
+            ->with('success', 'Shelter added successfully!');
     }
 
     public function edit(Shelter $shelter)
     {
         return view('admin.shelters.edit', compact('shelter'));
     }
+    
     public function update(UpdateShelterRequest $request, Shelter $shelter)
     {
-        $validated = $request->validate([
-        'name' => [
-            'required',
-            'string',
-            'max:255',
-            Rule::unique('shelters', 'name')->ignore($shelter->id),
-        ],
-        'address' => ['required', 'string', 'max:255'],
-        'contact_number' => ['required', 'string', 'max:30'],
-    ]);
-
         $shelter->update($request->validated());
 
         return redirect()->route('admin.shelters.index')

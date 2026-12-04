@@ -10,12 +10,13 @@ class UserSeeder extends Seeder
 {
     public function run(): void
     {
-        User::create([
+        $adminUser = new User([
             'name' => 'FurReal Admin',
             'email' => 'admin@furreal.com',
             'password' => 'adminpassword',
-            'is_admin' => true,
         ]);
+        $adminUser->is_admin = true;
+        $adminUser->save();
         $users = [
             ['Laken Mai Galano', 'mai@example.com'],
             ['Rya Gem Raymundo', 'rya@example.com'],

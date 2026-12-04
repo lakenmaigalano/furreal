@@ -50,6 +50,11 @@
                         Hi, {{ auth()->user()->name }}
                     </span>
 
+                    <a href="{{ route('pets.create') }}"
+                       class="hidden md:inline text-sm font-bold text-[#315C49] hover:text-[#88A994] transition">
+                        Post a Pet
+                    </a>
+
                     @can('access-admin')
                         <a href="{{ route('admin.dashboard') }}"
                            class="hidden lg:inline text-sm font-bold text-[#315C49] hover:text-[#88A994] transition">
@@ -75,6 +80,9 @@
             <a href="{{ route('pets.index') }}" class="hover:text-[#88A994]">Adopt</a>
             <a href="{{ route('pet-care') }}" class="hover:text-[#88A994]">Pet Care</a>
             <a href="{{ route('about-us') }}" class="hover:text-[#88A994]">About</a>
+            @auth
+                <a href="{{ route('pets.create') }}" class="hover:text-[#88A994]">Post a Pet</a>
+            @endauth
         </div>
     </nav>
 

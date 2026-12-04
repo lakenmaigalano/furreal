@@ -61,4 +61,31 @@ class Pet extends Model
             set: fn ($value) => trim($value)
         );
     }
+
+        // Photo URL chosen by species and pet id
+    public function photoUrl(int $imageWidth = 900): string
+    {
+        $dogPhotoIds = [
+            'photo-1552053831-71594a27632d', 'photo-1543466835-00a7907e9de1',
+            'photo-1548199973-03cce0bbc87b', 'photo-1583337130417-3346a1be7dee',
+            'photo-1551717743-49959800b1f6', 'photo-1537151608828-ea2b11777ee8',
+            'photo-1544568100-847a948585b9', 'photo-1516734212186-a967f81ad0d7',
+            'photo-1534361960057-19889db9621e', 'photo-1517849845537-4d257902454a',
+        ];
+
+        $catPhotoIds = [
+            'photo-1514888286974-6c03e2ca1dba', 'photo-1573865526739-10659fec78a5',
+            'photo-1533738363-b7f9aef128ce', 'photo-1511044568932-338cba0ad803',
+            'photo-1495360010541-f48722b34f7d', 'photo-1518791841217-8f162f1e1131',
+            'photo-1526336024174-e58f5cdd8e13', 'photo-1543852786-1cf6624b9987',
+            'photo-1495360010541-f48722b34f7d', 'photo-1513360371669-4adf3dd7dff8',
+        ];
+
+        $photoIndex = ($this->id - 1) % 10;
+        $photoId = strtolower($this->species) === 'cat'
+            ? $catPhotoIds[$photoIndex]
+            : $dogPhotoIds[$photoIndex];
+
+        return "https://images.unsplash.com/{$photoId}?auto=format&fit=crop&w={$imageWidth}&q=85";
+    }
 }

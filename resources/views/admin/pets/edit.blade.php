@@ -3,6 +3,13 @@
 @section('title', 'Edit Pet | FurReal')
 
 @section('content')
+
+@php
+    $isAdmin = auth()->user()->is_admin;
+    $backRoute = $isAdmin ? route('admin.pets.index') : route('pets.show', $pet);
+    $backLabel = $isAdmin ? 'Back to Pet Management' : 'Back to Pet';
+@endphp
+
 <section class="max-w-4xl mx-auto px-6 py-12">
 
     {{-- Page Heading --}}
@@ -11,7 +18,7 @@
         {{-- Left Side --}}
         <div>
             <p class="text-xs font-bold tracking-[0.2em] text-[#88A994]">
-                FURREAL ADMINISTRATION
+                @can('access-admin') FURREAL ADMINISTRATION @else YOUR PET LISTING @endcan
             </p>
 
             <h1 class="text-3xl md:text-4xl font-extrabold text-[#315C49] mt-3">
@@ -24,9 +31,9 @@
         </div>
 
         {{-- Right Side --}}
-        <a href="{{ route('admin.pets.index') }}"
-            class="inline-flex items-center gap-2 bg-[#E8F1E9] hover:bg-[#DCEADD] text-[#365B48] px-8 py-5 rounded-full font-bold text-sm transition mt-6 md:mt-12">
-            Back to Pet Management
+        <a href="{{ $backRoute }}"
+            class="inline-flex items-center gap-2 bg-[#E8F1E9] hover:bg-[#DCEADD] text-[#365B48] px-6 py-3 rounded-full font-bold text-sm transition mt-6 md:mt-12">
+            {{ $backLabel }}
         </a>
 
     </div>
@@ -48,12 +55,13 @@
             </p>
         </div>
 
-        <form action="{{ route('admin.pets.update', $pet) }}" method="POST">
+        <form action="{{ route('pets.update', $pet) }}" method="POST">
             @csrf
             @method('PUT')
 
             @include('admin.pets._form', [
-                'buttonText' => 'Save Changes'
+                'buttonText' => 'Save Changes',
+                'cancelUrl'  => $backRoute,
             ])
 
         </form>

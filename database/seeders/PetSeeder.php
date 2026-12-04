@@ -30,7 +30,7 @@ class PetSeeder extends Seeder
             'age' => 3,
             'gender' => 'Male',
             'description' => 'A friendly dog who enjoys playing outdoors.',
-            'status' => 'Available',
+            'status' => 'Adopted',
         ]);
 
         Pet::create([
@@ -59,7 +59,7 @@ class PetSeeder extends Seeder
 
         Pet::create([
             'shelter_id' => 5,
-            'user_id' => 1,
+            'user_id' => 2,
             'name' => 'Coco',
             'species' => 'Dog',
             'breed' => 'Poodle',
@@ -71,19 +71,19 @@ class PetSeeder extends Seeder
 
         Pet::create([
             'shelter_id' => 6,
-            'user_id' => 1,
+            'user_id' => 2,
             'name' => 'Simba',
             'species' => 'Cat',
             'breed' => 'Orange Tabby',
             'age' => 3,
             'gender' => 'Male',
             'description' => 'A relaxed cat who enjoys sunny spots.',
-            'status' => 'Available',
+            'status' => 'Adopted',
         ]);
 
         Pet::create([
             'shelter_id' => 7,
-            'user_id' => 1,
+            'user_id' => 2,
             'name' => 'Daisy',
             'species' => 'Dog',
             'breed' => 'Beagle',
@@ -95,7 +95,7 @@ class PetSeeder extends Seeder
 
         Pet::create([
             'shelter_id' => 8,
-            'user_id' => 1,
+            'user_id' => 3,
             'name' => 'Milo',
             'species' => 'Cat',
             'breed' => 'Siamese',
@@ -107,19 +107,19 @@ class PetSeeder extends Seeder
 
         Pet::create([
             'shelter_id' => 9,
-            'user_id' => 1,
+            'user_id' => 3,
             'name' => 'Max',
             'species' => 'Dog',
-            'breed' => 'Aspen Mix',
+            'breed' => 'Aspin Mix',
             'age' => 4,
             'gender' => 'Male',
             'description' => 'A gentle and loyal dog looking for a home.',
-            'status' => 'Available',
+            'status' => 'Adopted',
         ]);
 
         Pet::create([
             'shelter_id' => 10,
-            'user_id' => 1,
+            'user_id' => 3,
             'name' => 'Nala',
             'species' => 'Cat',
             'breed' => 'Domestic Shorthair',

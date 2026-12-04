@@ -2,73 +2,80 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\StorePetRequest;
+use App\Http\Requests\UpdatePetRequest;
 use App\Models\Pet;
 use App\Models\Shelter;
 use Illuminate\Http\Request;
-use App\Http\Requests\StorePetRequest;
-use App\Http\Requests\UpdatePetRequest;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Gate;
 
 class PetController extends Controller
 {
     private function authorizePetOwner(Pet $pet): void
-{
-    $user = request()->user();
+    {
+        abort_unless(Gate::allows('manage-pet', $pet), 403);
+    }
 
-    abort_unless(
-        $user->is_admin || $pet->user_id === $user->id,
-        403
-    );
-}
-    // Public pet listing
+    // Public listing
     public function index(Request $request)
     {
-        $query = Pet::with('shelter')
-            ->where('status', 'Available');
+        DB::flushQueryLog();
+        DB::enableQueryLog();
+
+        $query = Pet::with('shelter')->where('status', 'Available');
 
         if ($request->filled('search')) {
             $query->where('name', 'like', '%' . $request->search . '%');
         }
-
         if ($request->filled('species')) {
             $query->where('species', $request->species);
         }
 
         $pets = $query->latest()->paginate(8)->withQueryString();
 
-        return view('pets.index', compact('pets'));
+        $queryCount = count(DB::getQueryLog());
+        DB::disableQueryLog();
+
+        return view('pets.index', compact('pets', 'queryCount'));
     }
 
-    // Public pet details
     public function show(Pet $pet)
     {
         $pet->load(['shelter', 'medicalRecords']);
 
-        return view('pets.show', compact('pet'));
+        $currentUserHasApplied = auth()->check()
+            && (auth()->user()->adopter?->pets()->whereKey($pet->id)->exists() ?? false);
+
+        return view('pets.show', compact('pet', 'currentUserHasApplied'));
     }
 
-    // Admin pet listing
+    // Admin listing
     public function adminIndex(Request $request)
     {
+        DB::flushQueryLog();
+        DB::enableQueryLog();
+
         $query = Pet::with('shelter');
 
         if ($request->filled('search')) {
             $query->where('name', 'like', '%' . $request->search . '%');
         }
-
         if ($request->filled('species')) {
             $query->where('species', $request->species);
         }
-
         if ($request->filled('status')) {
             $query->where('status', $request->status);
         }
 
         $pets = $query->latest()->paginate(10)->withQueryString();
 
-        return view('admin.pets.index', compact('pets'));
+        $queryCount = count(DB::getQueryLog());
+        DB::disableQueryLog();
+
+        return view('admin.pets.index', compact('pets', 'queryCount'));
     }
 
-    // Show create form
     public function create()
     {
         $shelters = Shelter::orderBy('name')->get();
@@ -76,20 +83,21 @@ class PetController extends Controller
         return view('admin.pets.create', compact('shelters'));
     }
 
-    // Save new pet
     public function store(StorePetRequest $request)
     {
         $data = $request->validated();
+        $data['user_id'] = $request->user()->id;          // poster from the account
 
-        $data['user_id'] = $request->user()->id;
+        if (! $request->user()->is_admin) {
+            $data['status'] = 'Available';                // users cannot choose a status
+        }
 
-        Pet::create($data);
+        $pet = Pet::create($data);
 
-        return redirect()->route('admin.pets.index')
+        return redirect()->route('pets.show', $pet)
             ->with('success', 'Pet added successfully!');
     }
 
-    // Show edit form
     public function edit(Pet $pet)
     {
         $this->authorizePetOwner($pet);
@@ -99,25 +107,30 @@ class PetController extends Controller
         return view('admin.pets.edit', compact('pet', 'shelters'));
     }
 
-    // Update pet
     public function update(UpdatePetRequest $request, Pet $pet)
     {
         $this->authorizePetOwner($pet);
 
-        $pet->update($request->validated());
+        $data = $request->validated();
 
-        return redirect()->route('admin.pets.index')
+        if (! $request->user()->is_admin) {
+            unset($data['status']);
+        }
+
+        $pet->update($data);
+
+        return redirect()->route('pets.show', $pet)
             ->with('success', 'Pet updated successfully!');
     }
 
-    // Delete pet
-    public function destroy(Pet $pet)
+    public function destroy(Request $request, Pet $pet)
     {
         $this->authorizePetOwner($pet);
-        
+
         $pet->delete();
 
-        return redirect()->route('admin.pets.index')
+        return redirect()
+            ->route($request->user()->is_admin ? 'admin.pets.index' : 'pets.index')
             ->with('success', 'Pet deleted successfully!');
     }
 }

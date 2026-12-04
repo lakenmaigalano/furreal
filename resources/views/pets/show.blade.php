@@ -173,12 +173,22 @@
 
                 @if ($pet->status == 'Available')
 
-                    @auth
-
-                        <a href="{{ route('adoptions.create', $pet) }}"
-                           class="block text-center w-full bg-[#C9B8E8] hover:bg-[#B7A4DC] text-[#42345D] py-4 rounded-full font-extrabold transition shadow-sm">
-                            Apply for Adoption →
-                        </a>
+                        @auth
+                        @if ($currentUserHasApplied)
+                            <form method="POST" action="{{ route('adoptions.destroy', $pet) }}">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit"
+                                        class="block text-center w-full bg-gray-200 hover:bg-gray-300 text-gray-700 py-4 rounded-full font-extrabold transition">
+                                    Withdraw Application
+                                </button>
+                            </form>
+                        @else
+                            <a href="{{ route('adoptions.create', $pet) }}"
+                               class="block text-center w-full bg-[#C9B8E8] hover:bg-[#B7A4DC] text-[#42345D] py-4 rounded-full font-extrabold transition shadow-sm">
+                                Apply for Adoption →
+                            </a>
+                        @endif
 
                     @else
 
@@ -202,6 +212,26 @@
                 @endif
 
             </div>
+
+            {{-- Owner / admin controls --}}
+            @can('manage-pet', $pet)
+                <div class="mt-6 flex flex-wrap gap-3 border-t border-[#EDF1ED] pt-6">
+                    <a href="{{ route('pets.edit', $pet) }}"
+                       class="bg-[#E8F1E9] hover:bg-[#DCEADD] text-[#365B48] px-6 py-3 rounded-full font-bold text-sm transition">
+                        Edit Pet
+                    </a>
+
+                    <form method="POST" action="{{ route('pets.destroy', $pet) }}"
+                          onsubmit="return confirm('Delete this pet?')">
+                        @csrf
+                        @method('DELETE')
+                        <button type="submit"
+                                class="bg-red-100 hover:bg-red-200 text-red-700 px-6 py-3 rounded-full font-bold text-sm transition">
+                            Delete Pet
+                        </button>
+                    </form>
+                </div>
+            @endcan
 
         </div>
 

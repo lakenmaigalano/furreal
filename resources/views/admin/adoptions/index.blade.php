@@ -237,9 +237,13 @@
             </div>
 
         @endforelse
+    </div>
 
+    <div class="mt-8">
+        {{ $adopters->links() }}
     </div>
 
 </div>
 
 @endsection
+

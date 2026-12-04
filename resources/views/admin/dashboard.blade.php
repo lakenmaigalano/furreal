@@ -140,7 +140,7 @@
                 <!-- Management Buttons -->
                 <div class="flex flex-wrap items-center gap-3">
 
-                    <a href="{{ route('admin.pets.create') }}"
+                    <a href="{{ route('pets.create') }}"
                        class="bg-[#C9B8E8] hover:bg-[#B7A4DC] text-[#42345D] px-5 py-3 rounded-full text-sm font-bold transition">
                         + Add Pet
                     </a>
